@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en-US">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,intital-scale=1">
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+            html {
+                font: 100% / 1.5 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            }
+            body {
+                margin-inline: 1rem;
+                margin-block: 0;
+            }
+            header {
+                background-color: white;
+                padding-block: 1rem;
+                display: flex;
+                align-items: center;
+                position: sticky;
+                top: 0;
+                z-index: 2;
+                border-bottom: 1px solid #ccc;
+            }
+            h1 {
+                font: inherit;
+                margin: 0;
+                margin-inline-end: auto;
+            }
+            button {
+                background: transparent;
+                border: none;
+                padding: 0;
+                margin: 0;
+                font: inherit;
+                color: inherit;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 2.5rem;
+                height: 2.5rem;
+                border: 1px solid #ccc;
+                border-radius: .5rem;
+                color: #999;
+            }
+            button:hover {
+                border-color: #aaa;
+            }
+            button:active {
+                border-color:#aaa;
+                background-color: #fafafa;
+            }
+            .expand {
+                margin-inline-end: -1px;
+                border-radius: .5rem 0rem 0rem .5rem;
+            }
+            .collapse {
+                border-radius: 0rem .5rem .5rem 0rem;
+            }
+            .expand:hover {
+                z-index: 1;
+            }
+            .icon {
+                width: 1.5rem;
+                height: 1.5rem;
+            }
+            details {
+                margin-left: 1.5rem;
+            }
+            details + details {
+                border-top: 1px solid #ccc;
+            }
+            details>summary {
+              list-style-type: none;
+            }
+            details>summary::-webkit-details-marker {
+              display: none;
+            }
+            details>summary::before {
+              content: '→';
+              position: absolute;
+              top: .5rem;
+              left: -1.5rem;
+            }
+            details[open]>summary::before {
+              content: '↓';
+            }
+            details[open]>summary {
+                border-bottom: 1px solid #ccc;
+                margin-bottom: -1px;
+            }
+            summary {
+                position: sticky;
+                top: calc(4.5rem + 1px);
+                z-index: 1;
+                padding-block: .5rem;
+                background-color: white;
+                text-transform: capitalize;
+                cursor: pointer;
+            }
+            ul {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+                padding-inline-start: 1rem;
+            }
+            li {
+            }
+            li + li {
+                border-top: 1px solid #ccc;
+            }
+            a {
+                text-decoration: none;
+                color: inherit;
+                display: block;
+                max-width: 100%;
+                white-space: nowrap;      /* Prevents text from wrapping to a new line */
+                overflow: hidden;         /* Hides the text that overflows the container box */
+                text-overflow: ellipsis;
+                padding-block: .5rem;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <h1>PK bookmarks</h1>
+            <button class="expand" title="Expand all">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="icon">
+                  <path fill-rule="evenodd" d="M9.47 15.28a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 1 0-1.06-1.06L10 13.69 6.28 9.97a.75.75 0 0 0-1.06 1.06l4.25 4.25ZM5.22 6.03l4.25 4.25a.75.75 0 0 0 1.06 0l4.25-4.25a.75.75 0 0 0-1.06-1.06L10 8.69 6.28 4.97a.75.75 0 0 0-1.06 1.06Z" clip-rule="evenodd" />
+                </svg>
+            </button>
+            <button class="collapse" title="Collapse all">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="icon">
+                  <path fill-rule="evenodd" d="M9.47 4.72a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 1 1-1.06 1.06L10 6.31l-3.72 3.72a.75.75 0 1 1-1.06-1.06l4.25-4.25Zm-4.25 9.25 4.25-4.25a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 1 1-1.06 1.06L10 11.31l-3.72 3.72a.75.75 0 0 1-1.06-1.06Z" clip-rule="evenodd" />
+                </svg>
+            </button>
+        </header>
+        <details>
+	<summary>architecture</summary>
+		<ul>
+			<li><a href="https://au-magazine.com/" target="_blank">A+u</a></li>
+			<li><a href="https://www.amagpublisher.com/magazine" target="_blank">Amag magazine</a></li>
+			<li><a href="https://www.architectsjournal.co.uk" target="_blank">Architects’ journal</a></li>
+			<li><a href="https://architectuul.com/" target="_blank">Architectuul</a></li>
+			<li><a href="https://www.atlasofplaces.com/" target="_blank">Atlas of places</a></li>
+			<li><a href="https://www.detail.de/en/de_en/" target="_blank">Detail</a></li>
+			<li><a href="https://drawingmatter.org/" target="_blank">Drawing matter</a></li>
+			<li><a href="https://elcroquis.es" target="_blank">El croquis</a></li>
+			<li><a href="https://hicarquitectura.com/" target="_blank">HIC</a></li>
+			<li><a href="https://nyra.nyc" target="_blank">New York review of architecture</a></li>
+			<li><a href="https://www.oasejournal.nl/en/Issues" target="_blank">OASE</a></li>
+			<li><a href="https://www.architectural-review.com/" target="_blank">The architectural review</a></li>
+		</ul>
+        </details>
+        <details>
+	<summary>art</summary>
+		<ul>
+			<li><a href="https://www.thisiscolossal.com/explore" target="_blank">Colossal</a></li>
+			<li><a href="https://www.contemporaryartdaily.com" target="_blank">Contemporary art daily</a></li>
+			<li><a href="https://hyperallergic.com" target="_blank">Hyperallergic</a></li>
+		</ul>
+        </details>
+        <details>
+	<summary>brand</summary>
+		<ul>
+			<li><a href="https://bpando.org/articles/" target="_blank">BP&O</a></li>
+			<li><a href="https://www.underconsideration.com/brandnew/" target="_blank">Brand new</a></li>
+			<li><a href="https://www.ci-portal.de/" target="_blank">Corporate identity portal</a></li>
+			<li><a href="https://designeverywhere.co/library/1" target="_blank">Design everywhere</a></li>
+			<li><a href="https://the-brandidentity.com/index" target="_blank">The brand identity</a></li>
+			<li><a href="https://visualjournal.it/" target="_blank">Visual journal</a></li>
+			<li><a href="https://visuelle.co.uk/" target="_blank">Visuelle</a></li>
+		</ul>
+        </details>
+        <details>
+	<summary>culture</summary>
+		<ul>
+			<li><a href="https://epochemagazine.org" target="_blank">Epoché</a></li>
+			<li><a href="https://substack.com/@freddiedeboer" target="_blank">Freddie DeBoer (Substack)</a></li>
+			<li><a href="https://substack.com/@harrycheadle" target="_blank">Harry Cheadle (Substack)</a></li>
+			<li><a href="https://www.lrb.co.uk/" target="_blank">London review of books</a></li>
+			<li><a href="https://lareviewofbooks.org/archive/" target="_blank">Los Angeles review of books</a></li>
+			<li><a href="https://newleftreview.org" target="_blank">New left review</a></li>
+			<li><a href="https://www.theparisreview.org/" target="_blank">Paris review</a></li>
+		</ul>
+        </details>
+        <details>
+	<summary>cycling</summary>
+		<ul>
+			<li><a href="https://escapecollective.cc/stories/" target="_blank">Escape Collective</a></li>
+			<li><a href="https://www.pinkbike.com/" target="_blank">Pinkbike</a></li>
+			<li><a href="https://theradavist.com/" target="_blank">The radavist</a></li>
+		</ul>
+        </details>
+        <details>
+	<summary>design</summary>
+		<ul>
+			<li><a href="https://anothergraphic.org" target="_blank">Another graphic</a></li>
+			<li><a href="https://bpando.org/articles/" target="_blank">BP&O</a></li>
+			<li><a href="https://www.underconsideration.com/brandnew/" target="_blank">Brand new</a></li>
+			<li><a href="https://www.ci-portal.de/" target="_blank">Corporate identity portal</a></li>
+			<li><a href="https://www.creativeboom.com" target="_blank">Creative boom</a></li>
+			<li><a href="https://designeverywhere.co/library/1" target="_blank">Design everywhere</a></li>
+			<li><a href="https://www.designweek.co.uk/the-stream/" target="_blank">Design week</a></li>
+			<li><a href="http://www.dot-dot-dot.us/" target="_blank">Dot Dot Dot</a></li>
+			<li><a href="https://eyemagazine.com" target="_blank">Eye magazine</a></li>
+			<li><a href="https://www.idea-mag.com/en/" target="_blank">IDEA magazine</a></li>
+			<li><a href="https://www.itsnicethat.com/articles" target="_blank">It’s nice that</a></li>
+			<li><a href="https://monocle.com" target="_blank">Monocle</a></li>
+			<li><a href="https://page-spread.com" target="_blank">Page spread</a></li>
+			<li><a href="https://www.printmag.com/all-articles/" target="_blank">PRINT</a></li>
+			<li><a href="https://substack.com/@robinkinross" target="_blank">Robin Kinross (Substack)</a></li>
+			<li><a href="https://www.slanted.de/news/" target="_blank">Slanted</a></li>
+			<li><a href="https://bookcoverreview.co.uk" target="_blank">The book cover review</a></li>
+			<li><a href="https://the-brandidentity.com/index" target="_blank">The brand identity</a></li>
+			<li><a href="http://www.casualoptimist.com" target="_blank">The casual optimist</a></li>
+			<li><a href="https://thedieline.com" target="_blank">The dieline</a></li>
+			<li><a href="https://typo.social/public/local" target="_blank">Typo.social</a></li>
+			<li><a href="https://visualjournal.it/" target="_blank">Visual journal</a></li>
+			<li><a href="https://visuelle.co.uk/" target="_blank">Visuelle</a></li>
+			<li><a href="https://www.wallpaper.com" target="_blank">Wallpaper*</a></li>
+		</ul>
+        </details>
+        <details>
+	<summary>lifestyle</summary>
+		<ul>
+			<li><a href="https://airmail.news" target="_blank">AIR MAIL</a></li>
+			<li><a href=" https://substack.com/@arestlesstransplant" target="_blank">Foster Huntington (Substack)</a></li>
+			<li><a href="https://hodinkee.com/latest" target="_blank">Hodinkee</a></li>
+			<li><a href="https://www.ft.com/htsi" target="_blank">HTSI</a></li>
+			<li><a href="https://www.kinfolk.com" target="_blank">Kinfolk</a></li>
+			<li><a href="https://monocle.com" target="_blank">Monocle</a></li>
+			<li><a href="https://www.thematerialreview.com/archive" target="_blank">The material review (Substack)</a></li>
+			<li><a href="https://www.wallpaper.com" target="_blank">Wallpaper*</a></li>
+		</ul>
+        </details>
+        <details>
+	<summary>local</summary>
+		<ul>
+			<li><a href="https://www.inlander.com/the_latest/" target="_blank">Inlander</a></li>
+		</ul>
+        </details>
+        <details>
+	<summary>menswear</summary>
+		<ul>
+			<li><a href="https://substack.com/@bigpants" target="_blank">Big pants (Substack)</a></li>
+			<li><a href="https://xcancel.com/dieworkwear/with_replies" target="_blank">Derek guy (Twitter)</a></li>
+			<li><a href="https://www.nytimes.com/by/jacob-gallagher#latest" target="_blank">Jacob Gallagher (NYT)</a></li>
+			<li><a href="https://substack.com/@mensweird" target="_blank">Michael B. Dougherty (Substack)</a></li>
+			<li><a href=" https://substack.com/@runningsupply" target="_blank">Running supply (Substack)</a></li>
+		</ul>
+        </details>
+        <details>
+	<summary>music</summary>
+		<ul>
+			<li><a href="https://www.fretboardjournal.com" target="_blank">Fretboard journal</a></li>
+			<li><a href="https://www.youtube.com/@kexp" target="_blank">KEXP (YouTube)</a></li>
+			<li><a href="https://pitchfork.com" target="_blank">Pitchfork</a></li>
+			<li><a href="https://thequietus.com" target="_blank">The quietus</a></li>
+		</ul>
+        </details>
+        <details>
+	<summary>outdoor</summary>
+		<ul>
+			<li><a href="https://blisterreview.com" target="_blank">Blister review</a></li>
+			<li><a href="https://www.fieldmag.com/articles" target="_blank">Field Mag</a></li>
+			<li><a href="https://www.switchbacktravel.com/search?results=" target="_blank">Switchback travel</a></li>
+			<li><a href="https://www.surfersjournal.com/" target="_blank">The surfer's journal</a></li>
+		</ul>
+        </details>
+        <details>
+	<summary>running</summary>
+		<ul>
+			<li><a href="https://citiusmag.com/articles" target="_blank">Citius mag</a></li>
+			<li><a href=" https://substack.com/@runningsupply" target="_blank">Running supply (Substack)</a></li>
+		</ul>
+        </details>
+        <details>
+	<summary>tech</summary>
+		<ul>
+			<li><a href="https://www.theverge.com" target="_blank">The Verge</a></li>
+		</ul>
+        </details>
+        <details>
+	<summary>type</summary>
+		<ul>
+			<li><a href="https://type-atlas.xyz/" target="_blank">Atlas of type</a></li>
+			<li><a href="https://fontsinuse.com/" target="_blank">Fonts in use</a></li>
+			<li><a href="https://klim.co.nz/in-use/" target="_blank">Klim fonts in use</a></li>
+			<li><a href="http://www.tm-research-archive.ch/" target="_blank">TM research archive</a></li>
+			<li><a href="https://typecache.com/news/" target="_blank">Typecache</a></li>
+			<li><a href="https://www.typewolf.com/" target="_blank">Typewolf</a></li>
+			<li><a href="https://typography.network/typographypapers/" target="_blank">Typography papers</a></li>
+		</ul>
+        </details>
+        <details>
+	<summary>web</summary>
+		<ul>
+			<li><a href="https://craftwork.design/curated/websites/portfolio" target="_blank">Craftwork inspiration</a></li>
+			<li><a href="https://www.doingcoolstuff.xyz/" target="_blank">DoingCoolStuff</a></li>
+			<li><a href="https://www.hoverstat.es" target="_blank">Hoverstat.es</a></li>
+			<li><a href="https://klikkentheke.com/catalogue/" target="_blank">Klikkenthéke</a></li>
+			<li><a href="https://loadmo.re" target="_blank">Loadmo.re</a></li>
+			<li><a href="https://minimal.gallery" target="_blank">Minimal gallery</a></li>
+			<li><a href="https://www.siteinspire.com/websites" target="_blank">Siteinspire</a></li>
+			<li><a href="https://spaghetti.directory/websites" target="_blank">Spaghetti Directory</a></li>
+		</ul>
+        </details>
+        <script>
+            const details = document.querySelectorAll('details');
+            const expand = document.querySelector('.expand');
+            const collapse = document.querySelector('.collapse');
+            expand.addEventListener('click', () => {
+                for (let detail of details) {
+                    detail.open = true;
+                }
+            });
+            collapse.addEventListener('click', () => {
+                for (let detail of details) {
+                    detail.open = false;
+                }
+            });
+        </script>
+    </body>
+</html>
